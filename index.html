@@ -16,7 +16,7 @@ main{width:min(100%,620px);position:relative;line-height:0}
 #cover:focus-visible{outline:4px solid #b58a4c;outline-offset:-8px}
 #inside{display:none;animation:appear .65s ease both}
 #inside.show{display:block}
-#again{display:block;margin:12px auto 10px;border:1px solid #9a7548;border-radius:30px;background:#6f2635;color:#fff8ef;padding:13px 22px;font-size:13px;letter-spacing:.06em;cursor:pointer;line-height:1.2}\n#sound{display:block;margin:0 auto 22px;border:1px solid #b99a6b;border-radius:24px;background:#fffaf2;color:#704d32;padding:10px 17px;font-size:13px;cursor:pointer;line-height:1.2}
+#again{display:block;margin:12px auto 10px;border:1px solid #9a7548;border-radius:30px;background:#6f2635;color:#fff8ef;padding:13px 22px;font-size:13px;letter-spacing:.06em;cursor:pointer;line-height:1.2}\n#sound{position:fixed;right:16px;bottom:18px;z-index:20;border:1px solid #b99a6b;border-radius:28px;background:#6f2635;color:#fff8ef;padding:14px 19px;font-size:14px;font-weight:600;box-shadow:0 4px 18px #593b3540;cursor:pointer;line-height:1.2}
 @keyframes appear{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#inside{animation:none}}
 </style>
@@ -53,10 +53,10 @@ function playPhrase(){
   const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46];
   notes.forEach((n,i)=>{
     const at=t+i*0.48;
-    playNote(n,at,0.72,0.035,'sine');
-    playNote(n*2,at+0.015,0.48,0.009,'triangle');
+    playNote(n,at,0.72,0.11,'sine');
+    playNote(n*2,at+0.015,0.48,0.035,'triangle');
   });
-  [261.63,329.63,392].forEach((n,i)=>playNote(n,t+0.02,3.4,0.008,'triangle'));
+  [261.63,329.63,392].forEach((n,i)=>playNote(n,t+0.02,3.4,0.025,'triangle'));
 }
 async function startSound(){
   if(!soundOn) return;
@@ -69,7 +69,7 @@ async function startSound(){
     if(!melodyTimer) melodyTimer=setInterval(playPhrase,4300);
     soundButton.textContent='♫ Sonido activado';
     soundButton.setAttribute('aria-pressed','true');
-  }catch(e){ soundButton.textContent='♫ Activar sonido'; }
+  }catch(e){ soundButton.textContent='♫ Toca para activar sonido'; }
 }
 function stopSound(){
   soundOn=false;
