@@ -4,72 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5eee4">
-<title>Un regalo especial | Dra. Marcela Mercado</title>
+<title>Bono especial | Dra. Marcela Mercado</title>
 <style>
-:root{--cream:#f6efe5;--cream2:#fffaf3;--gold:#b58a4c;--gold2:#dfc28d;--wine:#6f2635;--ink:#45352f}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 15%,#fffaf3 0,#efe2d2 62%,#e6d4c0 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-.scene{width:min(100%,480px);min-height:min(790px,calc(100svh - 44px));position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 25px;border:1px solid #d8c29f;border-radius:28px;background:linear-gradient(155deg,rgba(255,252,247,.94),rgba(244,232,216,.96));box-shadow:0 24px 70px #5a39251c;overflow:hidden}
-.scene:before,.scene:after{content:"✦";position:absolute;color:#c6a46d;font-size:22px;opacity:.7}.scene:before{top:30px;left:28px}.scene:after{bottom:32px;right:30px}
-.brand{font-size:12px;letter-spacing:.19em;color:#9c7848;text-transform:uppercase;line-height:1.7;margin-bottom:12px}.brand strong{display:block;font-size:18px;letter-spacing:.13em;color:#785b3d}
-.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#9a7950;margin:8px 0 22px}
-h1{font-size:clamp(31px,8vw,43px);font-weight:400;line-height:1.1;color:var(--wine);margin:0 0 10px}
-.intro{font-size:15px;line-height:1.6;max-width:300px;margin:0 auto 26px;color:#705f51}
-.gift-wrap{position:relative;width:230px;height:230px;margin:4px auto 22px;display:grid;place-items:center}
-.glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#e9d3a8;filter:blur(27px);opacity:.62}
-.gift{position:relative;width:170px;height:125px;margin-top:48px;background:linear-gradient(135deg,#fffdf8,#e7d8c3);border:1px solid #c8a66f;border-radius:7px;box-shadow:0 18px 24px #5c38252b;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.gift:before{content:"";position:absolute;left:68px;top:0;width:30px;height:100%;background:linear-gradient(90deg,#8b3947,#b65a62,#7a2d3b);border-left:1px solid #d6b47b;border-right:1px solid #d6b47b}
-.gift:after{content:"";position:absolute;left:0;top:27px;width:100%;height:27px;background:linear-gradient(180deg,#9b4652,#712a39);border-top:1px solid #d6b47b;border-bottom:1px solid #d6b47b}
-.lid{position:absolute;z-index:2;left:-10px;top:-22px;width:190px;height:38px;border-radius:6px;background:linear-gradient(135deg,#fffdf8,#e8d8c2);border:1px solid #c8a66f;transform-origin:12% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1),top .8s}
-.bow{position:absolute;z-index:3;top:-57px;left:73px;width:26px;height:35px;border:8px solid #8a3443;border-radius:70% 70% 10% 70%;transform:rotate(25deg)}
-.bow:after{content:"";position:absolute;width:26px;height:35px;border:8px solid #a74c59;border-radius:70% 70% 70% 10%;left:5px;top:-8px;transform:rotate(75deg)}
-.spark{position:absolute;color:#b48a4e;font-size:24px;animation:twinkle 2s infinite alternate}.s1{top:22px;left:10px}.s2{top:52px;right:8px;animation-delay:.7s}.s3{bottom:8px;left:20px;animation-delay:1.2s}
-@keyframes twinkle{to{opacity:.25;transform:scale(.7) rotate(30deg)}}
-button{border:0;border-radius:999px;background:linear-gradient(135deg,#7a2c3b,#9a4550);color:#fff8ef;padding:16px 28px;font:600 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 9px 22px #6f263536;cursor:pointer;transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 13px 27px #6f26354a}button:focus-visible{outline:3px solid #c9a86e;outline-offset:4px}
-.hidden{display:none!important}.reveal{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.amount{font:700 clamp(48px,13vw,65px) Arial,sans-serif;color:var(--wine);letter-spacing:-.06em;margin:8px 0 12px;text-shadow:0 2px #fff}
-.amount small{font-size:20px;letter-spacing:0;vertical-align:top}
-.rule{width:78px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
-.message{font-size:21px;color:#77573b;line-height:1.35;margin:0 auto 10px;max-width:300px}
-.note{font:12px/1.6 Arial,sans-serif;color:#887665;margin-top:18px;max-width:300px}
-.footer{position:absolute;bottom:18px;font:10px Arial,sans-serif;letter-spacing:.16em;color:#9b856c;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#f5eee4}
+body{min-height:100svh;display:grid;place-items:center;padding:0;font-family:Arial,sans-serif}
+main{width:min(100%,620px);position:relative;line-height:0}
+.screen{width:100%;display:block}
+.screen img{display:block;width:100%;height:auto}
+#cover{cursor:pointer;border:0;padding:0;background:none;width:100%;display:block;position:relative}
+#cover:focus-visible{outline:4px solid #b58a4c;outline-offset:-8px}
+#inside{display:none;animation:appear .65s ease both}
+#inside.show{display:block}
+#again{display:block;margin:12px auto 22px;border:1px solid #9a7548;border-radius:30px;background:#6f2635;color:#fff8ef;padding:13px 22px;font-size:13px;letter-spacing:.06em;cursor:pointer;line-height:1.2}
+@keyframes appear{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#inside{animation:none}}
 </style>
 </head>
 <body>
-<main class="scene" aria-live="polite">
-  <div class="brand">Dra. Marcela Mercado<strong>Médico y Cirujano · Estético</strong></div>
-  <section id="cover">
-    <div class="eyebrow">Un detalle para ti</div>
-    <h1>Hay un regalo<br>esperándote</h1>
-    <p class="intro">Gracias por tu confianza. Preparamos algo especial para ti esta Navidad.</p>
-    <div class="gift-wrap" aria-hidden="true">
-      <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="glow"></span>
-      <div class="gift"><div class="lid"></div><div class="bow"></div></div>
-    </div>
-    <button id="open" type="button">Abre tu regalo aquí</button>
-  </section>
-  <section id="inside" class="hidden">
-    <div class="eyebrow">Con cariño, para ti</div>
-    <h1>Un bono especial</h1>
-    <div class="rule"></div>
-    <div class="amount"><small>$</small>100.000</div>
-    <p class="message">Por ser un cliente especial</p>
-    <div class="rule"></div>
-    <p class="intro">Para que lo disfrutes en tu tratamiento favorito este diciembre.</p>
-    <p class="note">Coordina la aplicación de tu bono y las condiciones de uso directamente con nuestro equipo.</p>
+<main aria-live="polite">
+  <button id="cover" type="button" aria-label="Abre tu regalo aquí">
+    <img class="screen" src="CF8A88CB-C64B-4F5F-8063-D68C3F66512B.png" alt="Abre tu regalo aquí. Bono navideño de Dra. Marcela Mercado">
+  </button>
+  <section id="inside" class="screen">
+    <img src="899CAEEC-EF38-4228-BDF6-BF7D79D90725.png" alt="Bono de 100.000 pesos por ser un cliente especial, Dra. Marcela Mercado">
     <button id="again" type="button">Volver a ver el regalo</button>
   </section>
-  <div class="footer">Un detalle para agradecer tu confianza</div>
 </main>
 <script>
-const cover=document.getElementById('cover'),inside=document.getElementById('inside'),gift=document.querySelector('.gift'),lid=document.querySelector('.lid');
-document.getElementById('open').addEventListener('click',()=>{
-  gift.style.transform='translateY(12px) scale(.94)';lid.style.transform='translate(-7px,-54px) rotate(-18deg)';
-  setTimeout(()=>{cover.classList.add('hidden');inside.classList.remove('hidden');inside.classList.add('reveal')},520);
+const cover=document.getElementById('cover');
+const inside=document.getElementById('inside');
+cover.addEventListener('click',()=>{
+  cover.style.display='none';
+  inside.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 document.getElementById('again').addEventListener('click',()=>{
-  inside.classList.add('hidden');inside.classList.remove('reveal');cover.classList.remove('hidden');gift.style.transform='';lid.style.transform='';
+  inside.classList.remove('show');
+  cover.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 </script>
-</body></html>
+</body>
+</html>
