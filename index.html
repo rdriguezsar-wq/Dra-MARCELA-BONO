@@ -16,7 +16,7 @@ main{width:min(100%,620px);position:relative;line-height:0}
 #cover:focus-visible{outline:4px solid #b58a4c;outline-offset:-8px}
 #inside{display:none;animation:appear .65s ease both}
 #inside.show{display:block}
-#again{display:block;margin:12px auto 22px;border:1px solid #9a7548;border-radius:30px;background:#6f2635;color:#fff8ef;padding:13px 22px;font-size:13px;letter-spacing:.06em;cursor:pointer;line-height:1.2}
+#again{display:block;margin:12px auto 10px;border:1px solid #9a7548;border-radius:30px;background:#6f2635;color:#fff8ef;padding:13px 22px;font-size:13px;letter-spacing:.06em;cursor:pointer;line-height:1.2}\n#sound{display:block;margin:0 auto 22px;border:1px solid #b99a6b;border-radius:24px;background:#fffaf2;color:#704d32;padding:10px 17px;font-size:13px;cursor:pointer;line-height:1.2}
 @keyframes appear{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#inside{animation:none}}
 </style>
@@ -28,16 +28,64 @@ main{width:min(100%,620px);position:relative;line-height:0}
   </button>
   <section id="inside" class="screen">
     <img src="899CAEEC-EF38-4228-BDF6-BF7D79D90725.png?v=3" alt="Bono de 100.000 pesos por ser un cliente especial, Dra. Marcela Mercado">
-    <button id="again" type="button">Volver a ver el regalo</button>
+    <button id="again" type="button">Volver a ver el regalo</button>\n    <button id="sound" type="button" aria-pressed="true">♫ Sonido activado</button>
   </section>
 </main>
 <script>
 const cover=document.getElementById('cover');
 const inside=document.getElementById('inside');
-cover.addEventListener('click',()=>{
+const soundButton=document.getElementById('sound');
+let audioContext=null, melodyTimer=null, soundOn=true;
+function playNote(freq, start, duration, volume, type='sine'){
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.035);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  osc.connect(gain); gain.connect(audioContext.destination);
+  osc.start(start); osc.stop(start+duration+0.03);
+}
+function playPhrase(){
+  if(!audioContext || !soundOn) return;
+  const t=audioContext.currentTime+0.04;
+  // Arpegio navideño suave con campanitas y base cálida.
+  const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46];
+  notes.forEach((n,i)=>{
+    const at=t+i*0.48;
+    playNote(n,at,0.72,0.035,'sine');
+    playNote(n*2,at+0.015,0.48,0.009,'triangle');
+  });
+  [261.63,329.63,392].forEach((n,i)=>playNote(n,t+0.02,3.4,0.008,'triangle'));
+}
+async function startSound(){
+  if(!soundOn) return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioContext) audioContext=new AudioCtx();
+    if(audioContext.state==='suspended') await audioContext.resume();
+    playPhrase();
+    if(!melodyTimer) melodyTimer=setInterval(playPhrase,4300);
+    soundButton.textContent='♫ Sonido activado';
+    soundButton.setAttribute('aria-pressed','true');
+  }catch(e){ soundButton.textContent='♫ Activar sonido'; }
+}
+function stopSound(){
+  soundOn=false;
+  if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null;}
+  if(audioContext && audioContext.state==='running') audioContext.suspend();
+  soundButton.textContent='♫ Activar sonido';
+  soundButton.setAttribute('aria-pressed','false');
+}
+cover.addEventListener('click',async()=>{
   cover.style.display='none';
   inside.classList.add('show');
   window.scrollTo({top:0,behavior:'smooth'});
+  await startSound();
+});
+soundButton.addEventListener('click',async()=>{
+  if(soundOn){stopSound();}else{soundOn=true;await startSound();}
 });
 document.getElementById('again').addEventListener('click',()=>{
   inside.classList.remove('show');
